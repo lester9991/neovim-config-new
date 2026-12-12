@@ -79,8 +79,9 @@ return {
 
         map('<leader>gg', vim.lsp.buf.hover, 'Hover')
 
-        -- map('<leader>gf', vim.lsp.buf.format { async = false }, 'Format', { 'n', 'v' })
-
+        map('<leader>gf', function()
+          vim.lsp.buf.format({ async = false })
+        end, 'Format', { 'n', 'v' })
         -- The following two autocommands are used to highlight references of the
         -- word under your cursor when your cursor rests there for a little while.
         --    See `:help CursorHold` for information about when this is executed
