@@ -117,6 +117,13 @@ return {
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf })
           end, '[T]oggle Inlay [H]ints')
         end
+
+        if client and  client.name == "jdtls" then
+          map('<leader>jr',function ()
+            require("java").runner.built_in.run_app({})
+          end,'[J]ava [R]un')
+        end
+
       end,
     })
 
